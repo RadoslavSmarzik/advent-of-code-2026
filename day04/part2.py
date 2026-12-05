@@ -19,7 +19,7 @@ def compare_chunks(chunks, chunk_size):
         for i in range(len(chunk)):
             if chunk[i] != UNKNOWN:
                 if validation_chunk[i] == UNKNOWN:
-                    validation_chunk = validation_chunk[:i] + chunk[i] + validation_chunk[i + 1 :]
+                    validation_chunk = validation_chunk[:i] + chunk[i] + validation_chunk[i + 1:]
                 else:
                     if validation_chunk[i] != chunk[i]:
                         return False
