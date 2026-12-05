@@ -28,12 +28,9 @@ def do_action(x, button):
     else:
         return int(str(x) + button[1:-1])
 
-
 all_numbers = set()
 
 current_numbers = set([0])
-
-i = 0
 
 while True:
     all_numbers.update(current_numbers)
