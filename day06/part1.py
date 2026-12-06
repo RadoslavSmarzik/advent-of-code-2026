@@ -25,27 +25,24 @@ for line in file:
 
 def find_corners(all_ids, connections):
     corners = set()
+    corner_connections = set()
     for id in all_ids:
         connections_counter = 0
+        id_connections = []
         for connection in connections:
-            if id == connection[0] or id == connection[1]:
+            if connection[0] == id or connection[1] == id:
                 connections_counter += 1
-        if connections_counter == 4:
+                id_connections.append(connection)
+        if connections_counter == 4 or connections_counter == 2:
             corners.add(id)
-    return corners
-
-def remove_corners(all_ids, connections):
-    corners = find_corners(all_ids, connections)
-    remove_connections = []
-    for corner in corners:
-        for connection in connections:
-            if corner in connection:
-                remove_connections.append(connection)
-        all_ids.remove(corner)
-    for r_c in remove_connections:
-        connections.remove(r_c)
+            corner_connections.update(id_connections)
+    return (corners, corner_connections)
 
 while len(all_ids) > 1:
-    remove_corners(all_ids, connections)
+    corners = find_corners(all_ids, connections)
+    for corner in corners[0]:
+        all_ids.remove(corner)
+    for corner_connection in corners[1]:
+        connections.remove(corner_connection)
 
-print(all_ids[0])
+print(list(all_ids)[0])
